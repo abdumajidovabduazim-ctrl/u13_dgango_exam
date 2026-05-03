@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Blog{% endblock %}</title>
+</head>
+<body>
+
+    <nav>
+        <a href="{% url 'post_list' %}">Home</a>
+
+        {% if user.is_authenticated %}
+            <span>Salom, {{ user.username }}</span>
+            <a href="{% url 'post_create' %}">Create Post</a>
+        {% else %}
+            <a href="/login/">Login</a>
+        {% endif %}
+    </nav>
+
+    <hr>
+
+    {% block content %}
+
+    {% endblock %}
+
+</body>
+</html>

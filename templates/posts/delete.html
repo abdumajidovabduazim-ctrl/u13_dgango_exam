@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Delete Post</h2>
+
+<p>Rostdan ham "{{ post.title }}" ni o‘chirmoqchimisiz?</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Yes, delete</button>
+</form>
+
+<a href="{% url 'post_detail' post.id %}">Cancel</a>
+
+{% endblock %}
